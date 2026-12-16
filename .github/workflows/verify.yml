@@ -57,3 +57,13 @@ jobs:
           docker run --rm -e DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 \
             -v "$DOTNET_ROOT:/sdk:ro" -v "$PWD/examples:/src:ro" \
             python:3.12-trixie bash -ec 'cp /src/Kem.cs /tmp/ && cd /tmp && /sdk/dotnet run --file Kem.cs'
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python lab/browser.py

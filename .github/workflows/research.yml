@@ -1,5 +1,8 @@
 name: Weekly paper review
 on:
+  push:
+    branches: [master]
+    paths: [lab/research.py, .github/workflows/research.yml]
   schedule:
     - cron: '23 7 * * 1'
   workflow_dispatch:
