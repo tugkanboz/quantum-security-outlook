@@ -54,9 +54,12 @@ jobs:
         run: node examples/kem.mjs && node --test lab/model.test.cjs
       - if: matrix.language == 'dotnet'
         run: |
+          dotnet new console --framework net10.0 -o /tmp/demo --no-restore
+          cp examples/Kem.cs /tmp/demo/Program.cs
+          dotnet build /tmp/demo -p:NuGetAudit=false -o /tmp/output
           docker run --rm -e DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 \
-            -v "$DOTNET_ROOT:/sdk:ro" -v "$PWD/examples:/src:ro" \
-            python:3.12-trixie bash -ec 'cp /src/Kem.cs /tmp/ && cd /tmp && /sdk/dotnet run --file Kem.cs'
+            -v "$DOTNET_ROOT:/sdk:ro" -v "/tmp/output:/output:ro" \
+            python:3.12-trixie /sdk/dotnet /output/demo.dll
   browser:
     runs-on: ubuntu-latest
     steps:

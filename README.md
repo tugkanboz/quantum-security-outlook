@@ -21,7 +21,7 @@ From the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --dir
 
 For hosted deployment select **Settings → Pages → Source → GitHub Actions** and run [Publish planning lab](https://github.com/tugkanboz/quantum-security-outlook/actions/workflows/pages.yml). The deployment summary gives the live URL. Changes under docs trigger subsequent deploys.
 
-[Weekly paper review](https://github.com/tugkanboz/quantum-security-outlook/actions/workflows/research.yml) checks arXiv each Monday at 07:23 UTC and on manual dispatch. Review the summary or download the artifact. Validate preprints before adding them to the evidence register. [Continuous checks](https://github.com/tugkanboz/quantum-security-outlook/actions/workflows/verify.yml) exercise the five examples and test fixtures on pushes and pull requests.
+[Weekly paper review](https://github.com/tugkanboz/quantum-security-outlook/actions/workflows/research.yml) checks arXiv with a Crossref fallback each Monday at 07:23 UTC and on manual dispatch. Review the summary or download the artifact. Validate preprints before adding them to the evidence register. [Continuous checks](https://github.com/tugkanboz/quantum-security-outlook/actions/workflows/verify.yml) exercise the five examples and test fixtures on pushes and pull requests.
 
 ## Three possible futures
 
