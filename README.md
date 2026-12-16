@@ -4,6 +4,25 @@
 
 A hospital sending records that must stay private for twenty years and a software publisher signing a ten-year device update face different deadlines. A recorded connection can lose confidentiality years later. A device can accept a forged update while it still trusts an obsolete signing key. Start both migrations while the existing trust chain still works.
 
+## Explore the project
+
+| Start here | What you can do |
+|---|---|
+| [Planning dashboard](docs/index.html) | Open the downloaded HTML alongside its two scripts. Compare six mechanisms across seven sectors, explore ten visual panels and export a JSON scenario |
+| [43 algorithm variants](docs/matrix.md) | Compare raw byte sizes, exposure and performance considerations by role |
+| [Evidence register](docs/evidence.md) | Check Q-Day estimates, four hardware roadmaps, research notes, deployment milestones, sectors and digital assets |
+| [Verification lab](lab/README.md) | Run local TLS, signature and KEM tests. Reproduce the [benchmark snapshot](docs/results.json) |
+| [Five migration examples](examples/) | Try ML-KEM-768 in Python, Node.js, Java, Go or C# |
+| [50 questions and glossary](docs/guide.md) | Look up terminology and common migration decisions |
+
+### Run the dashboard
+
+From the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open [localhost](http://127.0.0.1:8000/). No build, telemetry or remote calculation is required.
+
+For hosted deployment select **Settings → Pages → Source → GitHub Actions** and run [Publish planning lab](https://github.com/tugkanboz/quantum-security-outlook/actions/workflows/pages.yml). The deployment summary gives the live URL. Changes under docs trigger subsequent deploys.
+
+[Weekly paper review](https://github.com/tugkanboz/quantum-security-outlook/actions/workflows/research.yml) checks arXiv each Monday at 07:23 UTC and on manual dispatch. Review the summary or download the artifact. Validate preprints before adding them to the evidence register. [Continuous checks](https://github.com/tugkanboz/quantum-security-outlook/actions/workflows/verify.yml) exercise the five examples and test fixtures on pushes and pull requests.
+
 ## Three possible futures
 
 The dates below are stress tests. They carry no probability estimates. A cryptographically relevant quantum computer here means a machine that can solve a particular deployed public-key problem within a useful time and budget. Different key types and targets can cross that threshold years apart.

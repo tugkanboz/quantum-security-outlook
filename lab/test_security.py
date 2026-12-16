@@ -91,3 +91,11 @@ class Budget(unittest.TestCase):
         from check_budget import regressions
         self.assertEqual(regressions({'fixture':10},{'fixture':15}),[])
         self.assertEqual(regressions({'fixture':10},{'fixture':16}),['fixture'])
+
+class Research(unittest.TestCase):
+    def test_feed(self):
+        from research import digest
+        sample=b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>http://arxiv.org/abs/2505.15917v2</id><title>Example</title></entry></feed>'
+        self.assertIn('https://arxiv.org/abs/2505.15917v2',digest(sample))
+        with self.assertRaises(ValueError):
+            digest(b'<feed/>')

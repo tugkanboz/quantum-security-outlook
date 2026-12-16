@@ -51,6 +51,6 @@ jobs:
       - if: matrix.language == 'java'
         run: java examples/Kem.java
       - if: matrix.language == 'node'
-        run: node examples/kem.mjs
+        run: node examples/kem.mjs && node --test lab/model.test.cjs
       - if: matrix.language == 'dotnet'
         run: docker run --rm -v "$PWD/examples:/src:ro" mcr.microsoft.com/dotnet/sdk:10.0-trixie-slim sh -ec 'cp /src/Kem.cs /tmp/ && dotnet run --file /tmp/Kem.cs'

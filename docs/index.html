@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum Security Outlook · Planning lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f5;color:#132f41;font:16px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:24px}nav,header,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}nav{border-bottom:1px solid #bfcdcd;padding-bottom:18px}a{color:#066659}header{margin:36px 0}h1{font:normal clamp(36px,5vw,66px)/1.08 Georgia;margin:10px 0;letter-spacing:-1px}small,b,label{font-weight:650}small{letter-spacing:2px;color:#086657}header p{max-width:450px}section,form,#cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}form,article,aside{padding:26px;background:white;border-radius:14px;border:1px solid #d5e1e1}form{align-content:start}label{font-size:14px}input,select,button{font:inherit;padding:10px;border:1px solid #a6bcbd;background:#f9fbfb;color:inherit;border-radius:6px;width:100%;margin-top:6px}button{background:#0a665f;color:white;cursor:pointer}aside{background:#102e43;color:white}aside small{color:#95e2cf}#value{font:46px Georgia;color:#95e2cf;margin:18px 0}h2{margin:32px 0 12px}h3{margin:0 0 16px}p{margin:12px 0}article p,footer{color:#496172;font-size:14px}article{min-width:0}article small{font-size:11px}article .row{font-size:14px;margin-top:12px}.bar{height:10px;background:#eaf0f0;border-radius:4px;overflow:hidden}.bar div{height:100%;background:#098477}.bar .risk{background:#bc512b}.bar .watch{background:#4769ae}footer{padding:32px 0}#cards b{text-align:right}#cards .row span{max-width:65%}form label{min-width:0} @media(max-width:760px){section,#cards{grid-template-columns:1fr}header{display:block}main{padding:14px}form,article,aside{padding:16px}form{grid-template-columns:1fr}nav{font-size:13px}}
+</style>
+<main>
+<nav><b>QUANTUM / SECURITY OUTLOOK</b><a href="https://github.com/tugkanboz/quantum-security-outlook">Research &amp; code ↗</a></nav>
+<header><div><small>PLANNING LAB &nbsp; / &nbsp; 2026–2040</small><h1>How long can<br>migration wait?</h1></div><p>Choose a hypothetical attack year and test your migration window. All inputs stay in this browser. The model starts in 2026 and assigns no likelihood to a date.</p></header>
+<section>
+<form id="controls">
+<label>Current mechanism<select id="alg"></select></label><label>Sector<select id="sector"></select></label>
+<label>Secrecy lifetime (years)<input id="life" type="number" min="0" max="80" value="10" required></label>
+<label>Migration (years)<input id="duration" type="number" min="0" max="40" value="3" required></label>
+<label>Assumed attack year<input id="year" type="number" min="2026" max="2100" value="2035" required></label>
+<label>Delay before start (years)<input id="delay" type="number" min="0" max="30" value="0" required></label>
+<button type="reset">Reset scenario</button><button type="button" id="save">Export JSON ↓</button>
+</form>
+<aside aria-live="polite"><small id="status"></small><div id="value"></div><p id="summary"></p><hr><p id="action"></p><p id="boundary"></p></aside>
+</section>
+<h2>Evidence &amp; scenarios</h2>
+<div id="cards"></div>
+<footer>16 December 2026 · <a href="https://github.com/tugkanboz/quantum-security-outlook/blob/master/docs/evidence.md">Sources, definitions and limitations</a> · <a href="https://github.com/tugkanboz/quantum-security-outlook/blob/master/docs/guide.md">50 questions</a></footer>
+</main>
+<script src="model.js"></script><script src="view.js"></script></html>
