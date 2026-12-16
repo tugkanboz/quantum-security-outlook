@@ -1,0 +1,4 @@
+asset,owner,purpose,current_mechanism,secrecy_years,migration_years,last_trust_year,target,evidence,status
+Example API,Platform,transport confidentiality,ECDHE,10,3,,X25519MLKEM768,Staging handshake report,Unverified
+Example sensor,Firmware,update authenticity,ECDSA,,4,2039,Rotatable ML-DSA trust anchor,Offline rotation test,Unverified
+Example backup,Storage,key wrapping,RSA,12,2,,Provider supported PQ key protection,Restore drill,Unverified
