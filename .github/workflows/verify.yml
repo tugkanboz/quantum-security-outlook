@@ -53,4 +53,7 @@ jobs:
       - if: matrix.language == 'node'
         run: node examples/kem.mjs && node --test lab/model.test.cjs
       - if: matrix.language == 'dotnet'
-        run: docker run --rm -v "$PWD/examples:/src:ro" mcr.microsoft.com/dotnet/sdk:10.0-trixie-slim sh -ec 'cp /src/Kem.cs /tmp/ && dotnet run --file /tmp/Kem.cs'
+        run: |
+          docker run --rm -e DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 \
+            -v "$DOTNET_ROOT:/sdk:ro" -v "$PWD/examples:/src:ro" \
+            python:3.12-trixie bash -ec 'cp /src/Kem.cs /tmp/ && cd /tmp && /sdk/dotnet run --file Kem.cs'
