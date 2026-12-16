@@ -8,6 +8,8 @@ A hospital sending records that must stay private for twenty years and a softwar
 
 The dates below are stress tests. They carry no probability estimates. A cryptographically relevant quantum computer here means a machine that can solve a particular deployed public-key problem within a useful time and budget. Different key types and targets can cross that threshold years apart.
 
+![Hypothetical attack windows through 2040](charts/scenarios.svg)
+
 | Scenario | Assumed first useful capability | Likely pressure | Decision today |
 |---|---|---|---|
 | Accelerated | By 2030 | High-value archived traffic and exposed, long-lived verification keys face the earliest pressure. A rushed hardware rollout leaves gaps. | Protect sensitive links now. Require a tested trust-anchor replacement path before buying devices. |
@@ -27,6 +29,16 @@ The dates below are stress tests. They carry no probability estimates. A cryptog
 | Public blockchains | An exposed elliptic-curve verification key may allow forged transfers under existing rules | Track protocol governance, wallet support and recovery for inactive owners |
 | Encrypted storage | A vulnerable key wrapper can expose a strong AES data key | Trace the wrapping chain and test restoration after rotation |
 | Consumer accounts | Weak passwords, phishing and compromised devices remain relevant | Keep unique passwords, MFA and rate limits. Track the algorithms behind authenticators |
+
+## When should migration start?
+
+Using the [sample inventory](inventory.csv), a three-year API migration followed by ten years of secrecy takes protection needs through 2039. Backups migrate a year faster but need two more years of secrecy.
+
+![API protection extends through 2039 and backup protection through 2040](charts/exposure.svg)
+
+Under the 2035 scenario, the API falls four years short and backups fall five years short. Even the 2040 scenario leaves backups with no buffer. See the [calculation and assumptions](migration.md).
+
+![Margins in 2030, 2035 and 2040 for the API are minus nine, minus four and plus one year. Backup margins are minus ten, minus five and zero.](charts/margin.svg)
 
 ## How to use this repository
 
