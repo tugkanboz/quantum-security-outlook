@@ -1,0 +1,36 @@
+{
+  "python": "3.12.16",
+  "arch": "x86_64",
+  "provider": "OpenSSL 4.0.1 9 Jun 2026",
+  "cryptography": "50.0.0",
+  "rows": [
+    {
+      "name": "X25519",
+      "median_us": 105.77,
+      "p95_batch_us": 145.39,
+      "cpu_us": 105.4,
+      "process_peak_MiB": 15.25
+    },
+    {
+      "name": "ML-KEM-768",
+      "median_us": 76.68,
+      "p95_batch_us": 109.13,
+      "cpu_us": 76.65,
+      "process_peak_MiB": 15.38
+    },
+    {
+      "name": "Ed25519",
+      "median_us": 197.11,
+      "p95_batch_us": 270.36,
+      "cpu_us": 197.07,
+      "process_peak_MiB": 15.5
+    },
+    {
+      "name": "ML-DSA-65",
+      "median_us": 1716.39,
+      "p95_batch_us": 2020.56,
+      "cpu_us": 1716.25,
+      "process_peak_MiB": 15.38
+    }
+  ]
+}

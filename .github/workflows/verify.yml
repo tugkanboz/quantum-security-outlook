@@ -1,0 +1,56 @@
+name: Verify examples and security properties
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, go, java, node, dotnet]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: matrix.language == 'python'
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v5
+        if: matrix.language == 'go'
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - uses: actions/setup-java@v4
+        if: matrix.language == 'java'
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-node@v4
+        if: matrix.language == 'node'
+        with:
+          node-version: '24'
+      - uses: actions/setup-dotnet@v4
+        if: matrix.language == 'dotnet'
+        with:
+          dotnet-version: '10.0.x'
+      - if: matrix.language == 'python'
+        run: |
+          pip install cryptography==50.0.0
+          python examples/kem.py
+          python lab/bench.py > measurements.json
+          docker run --rm -v "$PWD:/work:ro" -w /work python:3.12-trixie bash -ec 'pip install cryptography==50.0.0 && python -m unittest discover -s lab -v'
+      - if: matrix.language == 'python'
+        uses: actions/upload-artifact@v4
+        with:
+          name: measurement-snapshot
+          path: measurements.json
+      - if: matrix.language == 'go'
+        run: go run examples/kem.go
+      - if: matrix.language == 'java'
+        run: java examples/Kem.java
+      - if: matrix.language == 'node'
+        run: node examples/kem.mjs
+      - if: matrix.language == 'dotnet'
+        run: docker run --rm -v "$PWD/examples:/src:ro" mcr.microsoft.com/dotnet/sdk:10.0-trixie-slim sh -ec 'cp /src/Kem.cs /tmp/ && dotnet run --file /tmp/Kem.cs'
